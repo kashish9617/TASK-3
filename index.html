@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7f9;
+    }
+    header {
+      background: #2e8b8b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 15px;
+      background: #2e8b8b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #256f6f;
+    }/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    background: #eef2f3;
+  }
+  header {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    font-size: 16px;
+  }
+  button {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body><header>
+  <h1>Advanced Styling & JavaScript</h1>
+  <p>Responsive Design | Quiz | API Data</p>
+</header><div class="container">  <!-- Quiz Section -->  <div class="card">
+    <h2>Simple Quiz</h2>
+    <p id="question"></p>
+    <button onclick="checkAnswer('HTML')">HTML</button>
+    <button onclick="checkAnswer('Python')">Python</button>
+    <button onclick="checkAnswer('CSS')">CSS</button>
+    <p id="result"></p>
+  </div>  <!-- Image Carousel -->  <div class="card">
+    <h2>Nature Image Carousel 🌿</h2>
+    <img id="carousel" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80" width="300" style="border-radius:10px;">
+    <br><br>
+    <button id="nextBtn">Next Image ➡️</button>
+  </div>  <!-- API Section -->  <div class="card">
+    <h2>Random Joke (API)</h2>
+    <button id="jokeBtn">Get Joke 😂</button>
+    <p id="joke">Click the button to get a joke 😄</p>
+  </div></div><script>
+  /* Quiz Logic */
+  const questionText = "Which language is used for web structure?";
+  document.getElementById("question").innerText = questionText;
+
+  function checkAnswer(ans) {
+    const result = document.getElementById("result");
+    if (ans === 'HTML') {
+      result.innerText = "✅ Correct Answer!";
+      result.style.color = "green";
+    } else {
+      result.innerText = "❌ Wrong Answer!";
+      result.style.color = "red";
+    }
+  }
+
+  /* Nature Carousel Logic */
+  const images = [
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80",
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80"
+  ];
+
+  let index = 0;
+  const img = document.getElementById("carousel");
+  const nextBtn = document.getElementById("nextBtn");
+
+  nextBtn.addEventListener("click", function () {
+    index = (index + 1) % images.length;
+    img.src = images[index];
+  });
+
+  /* Joke API Logic */
+  const jokeBtn = document.getElementById("jokeBtn");
+  jokeBtn.addEventListener("click", function () {
+    fetch('https://official-joke-api.appspot.com/random_joke')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("joke").innerText = `😂 ${data.setup} 
+👉 ${data.punchline} 😄`;
+      })
+      .catch(() => {
+        document.getElementById("joke").innerText = "😢 Joke load nahi ho paya";
+      });
+  });
+</script></body>
+</html>
